@@ -4,131 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D'Nandos Cusco | Ambientes privados en Cusco, Perú</title>
-<meta name="description" content="Ambientes de estreno en Cusco con baño privado, wifi y agua caliente. Cocina equipada y comedor compartido. Consulta tus fechas por WhatsApp.">
+<meta name="description" content="Ambientes de estreno en el centro histórico de Cusco, con wifi, agua caliente las 24 horas, cocina equipada y comedor compartido.">
 <meta property="og:title" content="D'Nandos Cusco">
-<meta property="og:description" content="Ambientes de estreno con baño privado, wifi y agua caliente en Cusco.">
+<meta property="og:description" content="Ambientes de estreno en el centro histórico de Cusco.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jmvenero70-lang.github.io/dnandos-cusco/">
 <meta property="og:image" content="https://jmvenero70-lang.github.io/dnandos-cusco/img/compartir.jpg">
-<meta name="theme-color" content="#452718">
+<meta name="theme-color" content="#2c180e">
 <link rel="icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<p class="aviso" id="aviso" hidden>Borrador: los datos marcados como pendientes se completan en config.js</p>
 <header class="cabecera">
   <a href="#inicio" class="marca"><img src="img/logo.png" width="720" height="556" alt="D'Nandos Cusco"></a>
-  <nav aria-label="Principal">
-    <a href="#habitaciones">Ambientes</a>
-    <a href="#casa">La casa</a>
-    <a href="#reglas">Reglas</a>
-    <a href="#llegar">Cómo llegar</a>
-    <a class="boton" href="#reservar">Reservar</a>
-  </nav>
+  <button type="button" class="hamburguesa" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="#ambientes">Ambientes</a><a href="#casa">La casa</a><a href="#comodidades">Comodidades</a><a href="#reglas">Reglas</a><a href="#llegar">Cómo llegar</a></nav>
+  <a class="boton" href="#reservar">Reservar</a>
 </header>
 <main id="contenido">
   <section class="portada" id="inicio">
-    <div class="texto">
-      <h1>Ambientes cálidos y acogedores en Cusco</h1>
-      <p>Habitaciones de estreno con baño privado, wifi y agua caliente. Alquila una sola o reserva todo el departamento con tu familia o amigos.</p>
-      <a class="boton" href="#reservar">Consultar fechas</a>
-      <a class="boton" id="ver" href="#habitaciones" hidden>Ver ambientes</a>
+    <img src="img/2894-640.webp" srcset="img/2894-640.webp 640w, img/2894-1400.webp 1400w, img/2894-2200.webp 2200w" sizes="100vw" width="640" height="480" alt="Habitación con cama king y lámparas encendidas" fetchpriority=high>
+    <div>
+      <p>Ambientes de estreno en el centro histórico de Cusco</p>
+      <h1>Siéntete como en casa</h1>
+      <a class="boton borde" href="#ambientes">Ver ambientes</a>
     </div>
-    <div class="arco"><img src="img/2894-640.webp" srcset="img/2894-640.webp 640w, img/2894-1400.webp 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="640" height="480" alt="Habitación con cama grande y lámparas encendidas" fetchpriority=high></div>
   </section>
 
-  <section class="reservar" id="reservar" aria-labelledby="t-reservar">
-    <h2 id="t-reservar">Consulta tus fechas</h2>
+  <section class="reservar" id="reservar" aria-label="Consultar fechas">
     <form id="formulario">
       <label>Llegada<input type="date" name="llegada" required></label>
       <label>Salida<input type="date" name="salida" required></label>
       <label>Personas<input type="number" name="personas" min="1" max="10" value="2" required></label>
-      <label>Habitación<select name="habitacion"><option value="">Aún no sé</option><option value="1">Habitación 1</option><option value="2">Habitación 2</option><option value="3">Habitación 3</option><option value="4">Monoambiente 4</option><option value="todo">Todo el departamento</option></select></label>
-      <button class="boton" type="submit">Escribir por WhatsApp</button>
+      <label>Ambiente<select name="habitacion"><option value="">Aún no sé</option><option value="1">Habitación 1</option><option value="2">Habitación 2</option><option value="3">Habitación 3</option><option value="4">Monoambiente 4</option><option value="todo">Todo el departamento</option></select></label>
+      <button type="submit">Consultar</button>
     </form>
-    <p class="nota" id="estado" role="status">Se abrirá WhatsApp con tu consulta escrita. La reserva queda lista cuando te confirmemos.</p>
+    <p id="estado" role="status"></p>
   </section>
 
-  <section class="habitaciones" id="habitaciones">
+  <section class="bloque" id="ambientes">
     <h2>Nuestros ambientes</h2>
-    <p class="todos">Todos son de estreno y tienen wifi, agua caliente las 24 horas y baño con dispensadores de jabón y shampoo.</p>
-      <article class="cuarto" id="habitacion-1">
-        <div class="fotos">
-          <button type="button" class="foto grande" data-full="img/2894-1400.webp" aria-label="Ampliar foto: Cama king con dos toallas dobladas y lámparas encendidas"><img src="img/2894-640.webp" srcset="img/2894-640.webp 640w, img/2894-1400.webp 1400w" sizes="(min-width: 900px) 58vw, 100vw" width="640" height="480" alt="Cama king con dos toallas dobladas y lámparas encendidas" loading=lazy></button>
-          <div class="tira"><button type="button" class="foto " data-full="img/2878-1400.webp" aria-label="Ampliar foto: Armario, televisor y escritorio frente a la cama"><img src="img/2878-640.webp" srcset="img/2878-640.webp 640w, img/2878-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Armario, televisor y escritorio frente a la cama" loading=lazy></button><button type="button" class="foto " data-full="img/2877-1400.webp" aria-label="Ampliar foto: Baño privado con ducha, inodoro y lavamanos"><img src="img/2877-640.webp" srcset="img/2877-640.webp 480w, img/2877-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Baño privado con ducha, inodoro y lavamanos" loading=lazy></button><button type="button" class="foto " data-full="img/2892-1400.webp" aria-label="Ampliar foto: Vista de la habitación desde la entrada"><img src="img/2892-640.webp" srcset="img/2892-640.webp 640w, img/2892-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Vista de la habitación desde la entrada" loading=lazy></button><button type="button" class="foto " data-full="img/2881-1400.webp" aria-label="Ampliar foto: Estación de café con hervidor y tazas"><img src="img/2881-640.webp" srcset="img/2881-640.webp 480w, img/2881-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Estación de café con hervidor y tazas" loading=lazy></button></div>
-        </div>
-        <div class="datos">
+    <p class="entrada">Cálidos, cómodos y acogedores, para descansar y descubrir Cusco a tu propio ritmo.</p>
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <button type="button" class="abrir" data-cuarto="1" aria-label="Ver fotos y detalles: Habitación 1"><img src="img/2894-640.webp" srcset="img/2894-640.webp 640w, img/2894-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Cama king con dos toallas dobladas y lámparas encendidas" loading=lazy></button>
+        <div>
           <h3>Habitación 1</h3>
-          <p class="lema">Descanso en calma</p>
-          <p>Un espacio acogedor para recuperar energías después de descubrir Cusco. Organiza tu equipaje en el armario, usa el escritorio o relájate viendo televisión.</p>
-          <ul><li>Cama king</li><li>1 a 2 personas</li><li>Estación de café e infusiones</li><li>Escritorio</li><li>TV</li><li>Espacio para equipaje</li><li>Luz cálida, neutra o fría</li><li>Baño privado</li></ul>
-          <p class="precio" data-dato="precio-1" data-falta="precio por noche"></p>
-          <a class="boton claro" href="#reservar" data-elegir="1">Consultar esta habitación</a>
+          <p>Cama king · 1 a 2 personas</p>
+          <p class="precio" data-dato="precio-1"></p>
+          <button type="button" class="enlace" data-cuarto="1">Ver fotos y detalles</button>
         </div>
       </article>
-      <article class="cuarto" id="habitacion-2">
-        <div class="fotos">
-          <button type="button" class="foto grande" data-full="img/2887-1400.webp" aria-label="Ampliar foto: Cama queen con lámparas encendidas"><img src="img/2887-640.webp" srcset="img/2887-640.webp 640w, img/2887-1400.webp 1400w" sizes="(min-width: 900px) 58vw, 100vw" width="640" height="480" alt="Cama queen con lámparas encendidas" loading=lazy></button>
-          <div class="tira"><button type="button" class="foto " data-full="img/2888-1400.webp" aria-label="Ampliar foto: Cama, arco con repisas y televisor"><img src="img/2888-640.webp" srcset="img/2888-640.webp 640w, img/2888-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Cama, arco con repisas y televisor" loading=lazy></button><button type="button" class="foto " data-full="img/2889-1400.webp" aria-label="Ampliar foto: Baño privado con ducha e inodoro"><img src="img/2889-640.webp" srcset="img/2889-640.webp 480w, img/2889-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Baño privado con ducha e inodoro" loading=lazy></button><button type="button" class="foto " data-full="img/2917-1400.webp" aria-label="Ampliar foto: Televisor y armario frente a la cama"><img src="img/2917-640.webp" srcset="img/2917-640.webp 640w, img/2917-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Televisor y armario frente a la cama" loading=lazy></button><button type="button" class="foto " data-full="img/2918-1400.webp" aria-label="Ampliar foto: Arco en la pared con repisas, flores y hervidor"><img src="img/2918-640.webp" srcset="img/2918-640.webp 640w, img/2918-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Arco en la pared con repisas, flores y hervidor" loading=lazy></button></div>
-        </div>
-        <div class="datos">
+      <article class="tarjeta">
+        <button type="button" class="abrir" data-cuarto="2" aria-label="Ver fotos y detalles: Habitación 2"><img src="img/2887-640.webp" srcset="img/2887-640.webp 640w, img/2887-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Cama queen con lámparas encendidas" loading=lazy></button>
+        <div>
           <h3>Habitación 2</h3>
-          <p class="lema">Tu pausa en Cusco</p>
-          <p>Calidez y comodidad para descansar en pareja o por tu cuenta, con muebles que ayudan a mantener tus cosas ordenadas.</p>
-          <ul><li>Cama queen</li><li>1 a 2 personas</li><li>Estación de café e infusiones</li><li>Escritorio</li><li>TV</li><li>Espacio para equipaje</li><li>Luz cálida, neutra o fría</li><li>Baño privado</li></ul>
-          <p class="precio" data-dato="precio-2" data-falta="precio por noche"></p>
-          <a class="boton claro" href="#reservar" data-elegir="2">Consultar esta habitación</a>
+          <p>Cama queen · 1 a 2 personas</p>
+          <p class="precio" data-dato="precio-2"></p>
+          <button type="button" class="enlace" data-cuarto="2">Ver fotos y detalles</button>
         </div>
       </article>
-      <article class="cuarto" id="habitacion-3">
-        <div class="fotos">
-          <button type="button" class="foto grande" data-full="img/2909-1400.webp" aria-label="Ampliar foto: Dos camas y una mesa redonda con silla"><img src="img/2909-640.webp" srcset="img/2909-640.webp 640w, img/2909-1400.webp 1400w" sizes="(min-width: 900px) 58vw, 100vw" width="640" height="480" alt="Dos camas y una mesa redonda con silla" loading=lazy></button>
-          <div class="tira"><button type="button" class="foto " data-full="img/2907-1400.webp" aria-label="Ampliar foto: Cama y armarios de la habitación"><img src="img/2907-640.webp" srcset="img/2907-640.webp 640w, img/2907-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Cama y armarios de la habitación" loading=lazy></button><button type="button" class="foto " data-full="img/2880-1400.webp" aria-label="Ampliar foto: Baño privado con ducha e inodoro"><img src="img/2880-640.webp" srcset="img/2880-640.webp 480w, img/2880-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Baño privado con ducha e inodoro" loading=lazy></button><button type="button" class="foto " data-full="img/2911-1400.webp" aria-label="Ampliar foto: Cama con cabecera gris y toalla doblada"><img src="img/2911-640.webp" srcset="img/2911-640.webp 640w, img/2911-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Cama con cabecera gris y toalla doblada" loading=lazy></button><button type="button" class="foto " data-full="img/2908-1400.webp" aria-label="Ampliar foto: Cama junto a una puerta en arco"><img src="img/2908-640.webp" srcset="img/2908-640.webp 640w, img/2908-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Cama junto a una puerta en arco" loading=lazy></button></div>
-        </div>
-        <div class="datos">
+      <article class="tarjeta">
+        <button type="button" class="abrir" data-cuarto="3" aria-label="Ver fotos y detalles: Habitación 3"><img src="img/2909-640.webp" srcset="img/2909-640.webp 640w, img/2909-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Dos camas y una mesa redonda con silla" loading=lazy></button>
+        <div>
           <h3>Habitación 3</h3>
-          <p class="lema">Viaja en compañía</p>
-          <p>Para familias o amigos que quieren compartir la habitación, con espacio para organizar las pertenencias de todos.</p>
-          <ul><li>2 camas de 2 plazas</li><li>1 a 4 personas</li><li>Estación de café e infusiones</li><li>Escritorio</li><li>TV</li><li>Espacio para equipaje</li><li>Luz cálida, neutra o fría</li><li>Baño privado</li></ul>
-          <p class="precio" data-dato="precio-3" data-falta="precio por noche"></p>
-          <a class="boton claro" href="#reservar" data-elegir="3">Consultar esta habitación</a>
+          <p>2 camas de 2 plazas · 1 a 4 personas</p>
+          <p class="precio" data-dato="precio-3"></p>
+          <button type="button" class="enlace" data-cuarto="3">Ver fotos y detalles</button>
         </div>
       </article>
-      <article class="cuarto" id="habitacion-4">
-        <div class="fotos">
-          <button type="button" class="foto grande" data-full="img/2901-1400.webp" aria-label="Ampliar foto: Cama azul con manta roja y repisa con girasoles"><img src="img/2901-640.webp" srcset="img/2901-640.webp 640w, img/2901-1400.webp 1400w" sizes="(min-width: 900px) 58vw, 100vw" width="640" height="480" alt="Cama azul con manta roja y repisa con girasoles" loading=lazy></button>
-          <div class="tira seis"><button type="button" class="foto " data-full="img/2905-1400.webp" aria-label="Ampliar foto: Cama frente al televisor"><img src="img/2905-640.webp" srcset="img/2905-640.webp 640w, img/2905-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Cama frente al televisor" loading=lazy></button><button type="button" class="foto " data-full="img/2928-1400.webp" aria-label="Ampliar foto: Baño exclusivo con ducha, inodoro y lavamanos"><img src="img/2928-640.webp" srcset="img/2928-640.webp 480w, img/2928-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Baño exclusivo con ducha, inodoro y lavamanos" loading=lazy></button><button type="button" class="foto " data-full="img/2899-1400.webp" aria-label="Ampliar foto: Cama y sofá en la otra habitación"><img src="img/2899-640.webp" srcset="img/2899-640.webp 640w, img/2899-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Cama y sofá en la otra habitación" loading=lazy></button><button type="button" class="foto " data-full="img/2900-1400.webp" aria-label="Ampliar foto: Clóset abierto con cajones"><img src="img/2900-640.webp" srcset="img/2900-640.webp 640w, img/2900-1400.webp 1400w" sizes="(min-width: 900px) 15vw, 30vw" width="640" height="480" alt="Clóset abierto con cajones" loading=lazy></button><button type="button" class="foto " data-full="img/2897-1400.webp" aria-label="Ampliar foto: Pasillo privado visto a través de un arco blanco"><img src="img/2897-640.webp" srcset="img/2897-640.webp 480w, img/2897-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Pasillo privado visto a través de un arco blanco" loading=lazy></button><button type="button" class="foto " data-full="img/2915-1400.webp" aria-label="Ampliar foto: Repisa en arco con detalles decorativos"><img src="img/2915-640.webp" srcset="img/2915-640.webp 480w, img/2915-1400.webp 1050w" sizes="(min-width: 900px) 15vw, 30vw" width="480" height="640" alt="Repisa en arco con detalles decorativos" loading=lazy></button></div>
-        </div>
-        <div class="datos">
+      <article class="tarjeta">
+        <button type="button" class="abrir" data-cuarto="4" aria-label="Ver fotos y detalles: Monoambiente 4"><img src="img/2901-640.webp" srcset="img/2901-640.webp 640w, img/2901-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Cama azul con manta roja y repisa con girasoles" loading=lazy></button>
+        <div>
           <h3>Monoambiente 4</h3>
-          <p class="lema">Monoambiente exclusivo con 2 habitaciones individuales</p>
-          <p>Un espacio íntimo y acogedor con dos habitaciones, cada una con una cama de plaza y media. El pasillo y sus detalles son de acceso privado para quienes se quedan aquí.</p>
-          <ul><li>2 camas de plaza y media</li><li>1 a 2 personas</li><li>Estación de café compartida entre ambas</li><li>Áreas comunes privadas</li><li>Un baño exclusivo para las dos</li></ul>
-          <p class="precio" data-dato="precio-4" data-falta="precio por noche"></p>
-          <a class="boton claro" href="#reservar" data-elegir="4">Consultar este monoambiente</a>
+          <p>2 habitaciones individuales · 1 a 2 personas</p>
+          <p class="precio" data-dato="precio-4"></p>
+          <button type="button" class="enlace" data-cuarto="4">Ver fotos y detalles</button>
         </div>
       </article>
-  </section>
-
-  <section class="casa" id="casa">
-    <div class="intro">
-      <h2>Cocina y comedor para sentirte en casa</h2>
-      <p>La cocina compartida tiene refrigeradora, lavadero, electrodomésticos y muebles altos y bajos para guardar tus compras. Está equipada con platos, vasos, tazas, cubiertos, infusiones y azúcar. Al lado, el comedor es un lugar para estar juntos después de recorrer la ciudad.</p>
-    </div>
-    <div class="espacios">
-      <figure class="ancho"><button type="button" class="foto " data-full="img/2886-1400.webp" aria-label="Ampliar foto: Cocina con muebles de madera y paso al comedor"><img src="img/2886-640.webp" srcset="img/2886-640.webp 640w, img/2886-1400.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="640" height="480" alt="Cocina con muebles de madera y paso al comedor" loading=lazy></button><figcaption>Cocina compartida</figcaption></figure>
-      <figure><button type="button" class="foto " data-full="img/2885-1400.webp" aria-label="Ampliar foto: Electrodomésticos sobre la encimera de la cocina"><img src="img/2885-640.webp" srcset="img/2885-640.webp 640w, img/2885-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 100vw" width="640" height="480" alt="Electrodomésticos sobre la encimera de la cocina" loading=lazy></button><figcaption>Electrodomésticos a mano</figcaption></figure>
-      <figure><button type="button" class="foto " data-full="img/2873-1400.webp" aria-label="Ampliar foto: Mesa redonda con cuatro sillas, espejo y plantas"><img src="img/2873-640.webp" srcset="img/2873-640.webp 640w, img/2873-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 100vw" width="640" height="480" alt="Mesa redonda con cuatro sillas, espejo y plantas" loading=lazy></button><figcaption>Comedor compartido</figcaption></figure>
     </div>
   </section>
 
-  <section class="reglas" id="reglas">
+  <section class="partida" id="casa">
+    <img src="img/2886-640.webp" srcset="img/2886-640.webp 640w, img/2886-1400.webp 1400w, img/2886-2200.webp 2200w" sizes="(min-width: 900px) 50vw, 100vw" width="640" height="480" alt="Cocina compartida con muebles de madera y paso al comedor" loading=lazy>
+    <div>
+      <h2>Una cocina para compartir</h2>
+      <p>Tiene refrigeradora, lavadero, electrodomésticos y muebles altos y bajos para guardar tus compras. Está equipada con platos, vasos, tazas, cubiertos, infusiones y azúcar.</p>
+      <p>Al lado está el comedor compartido, para juntarse después de recorrer la ciudad.</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="comodidades">
+    <h2>Comodidades</h2>
+    <div class="servicios">
+      <div class="servicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 19a27 27 0 0 1 38 0M11 26a18 18 0 0 1 26 0M17 33a10 10 0 0 1 14 0"/><circle cx="24" cy="39" r="1.5"/></svg><h3>Wifi</h3><p>Mantente conectado durante tu estadía.</p></div>
+      <div class="servicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V14a8 8 0 0 1 16 0v2M16 22a8 8 0 0 1 16 0zM18 28v3M24 28v3M30 28v3M18 36v3M24 36v3M30 36v3"/></svg><h3>Agua caliente 24 horas</h3><p>Una ducha cuando la necesites.</p></div>
+      <div class="servicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20h25v11a9 9 0 0 1-9 9h-7a9 9 0 0 1-9-9zM34 23h3a5 5 0 0 1 0 10h-3M16 7c-2 3 2 4 0 7M24 7c-2 3 2 4 0 7M6 44h32"/></svg><h3>Café e infusiones</h3><p>Una pausa para empezar el día o relajarte.</p></div>
+      <div class="servicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25h36v3a11 11 0 0 1-11 11H17A11 11 0 0 1 6 28zM11 25V11a5 5 0 0 1 10 0v1M17 12h8M15 39l-2 4M33 39l2 4"/></svg><h3>Baño privado</h3><p>Con dispensadores de jabón y shampoo.</p></div>
+      <div class="servicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 15h28v25H10zM18 15V8h12v7M17 15v25M31 15v25M15 40v3M33 40v3"/></svg><h3>Espacio para equipaje</h3><p>Organiza tus cosas y disfruta del cuarto.</p></div>
+      <div class="servicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 34h38M9 34v9M39 34v9M13 11h22v16H13zM10 30h28"/></svg><h3>Escritorio</h3><p>Para trabajar o estudiar en las habitaciones 1, 2 y 3.</p></div>
+    </div>
+  </section>
+
+  <section class="franja">
+    <img src="img/2873-640.webp" srcset="img/2873-640.webp 640w, img/2873-1400.webp 1400w, img/2873-2200.webp 2200w" sizes="100vw" width="640" height="480" alt="Comedor compartido con mesa redonda, cuatro sillas y plantas" loading=lazy>
+    <div>
+      <h2>Reserva todo el departamento</h2>
+      <p>Los cuatro ambientes para tu familia o tus amigos, con espacios de descanso independientes.</p>
+      <a class="boton" href="#reservar" data-elegir="todo">Consultar fechas</a>
+    </div>
+  </section>
+
+  <section class="bloque" id="reglas">
     <h2>Reglas de la casa</h2>
-    <p class="todos">Pequeños acuerdos para disfrutar de una estadía cómoda y en armonía.</p>
-    <div class="columnas">
+    <p class="entrada">Pequeños acuerdos para disfrutar de una estadía cómoda y en armonía.</p>
+    <div class="reglas">
       <div><h3>Horarios</h3><p>Check-in a partir de las 15:00 y check-out hasta las 11:00.</p></div>
       <div><h3>Espacios libres de humo</h3><p>No está permitido fumar en las habitaciones ni en las zonas comunes.</p></div>
       <div><h3>Reuniones sociales</h3><p>No se permiten reuniones sociales.</p></div>
@@ -141,22 +135,74 @@
   </section>
 
   <section class="llegar" id="llegar">
-    <h2>Cómo llegar</h2>
-    <p class="todos">Estamos en el centro histórico, cerca de la Plaza de Armas y frente al Niños Hotel Meloc. Busca el número 445 y el interior B.</p>
+    <div>
+      <h2>Cómo llegar</h2>
+      <p>Estamos en el centro histórico, cerca de la Plaza de Armas y frente al Niños Hotel Meloc. Busca el número 445 y el interior B. No contamos con estacionamiento.</p>
+      <a class="boton" id="mapa" target="_blank" rel="noopener" hidden>Ver el hotel de referencia en el mapa</a>
+    </div>
     <dl>
-      <div><dt>Dirección</dt><dd data-dato="direccion" data-falta="dirección"></dd></div>
-      <div><dt>Check-in</dt><dd data-dato="entrada" data-falta="hora de entrada"></dd></div>
-      <div><dt>Check-out</dt><dd data-dato="salida" data-falta="hora de salida"></dd></div>
-      <div><dt>WhatsApp</dt><dd data-dato="whatsapp" data-falta="número"></dd></div>
+      <div><dt>Dirección</dt><dd data-dato="direccion"></dd></div>
+      <div><dt>Check-in</dt><dd data-dato="entrada"></dd></div>
+      <div><dt>Check-out</dt><dd data-dato="salida"></dd></div>
     </dl>
-    <p class="cochera">No contamos con estacionamiento.</p>
-    <a class="boton claro" id="mapa" target="_blank" rel="noopener" hidden>Ver el hotel de referencia en Google Maps</a>
   </section>
 </main>
-<footer><img src="img/logo.png" width="720" height="556" alt="D'Nandos Cusco" loading="lazy"><p>Ambientes en Cusco, Perú</p></footer>
-<dialog id="visor" aria-label="Foto ampliada">
-  <img alt="">
-  <div class="controles"><button type="button" data-ir="-1">Anterior</button><button type="button" data-ir="1">Siguiente</button><button type="button" data-cerrar>Cerrar</button></div>
+<footer>
+  <div><img src="img/logo.png" width="720" height="556" alt="D'Nandos Cusco" loading="lazy"></div>
+  <div><h2>Contacto</h2><p data-dato="direccion"></p><p data-dato="whatsapp"></p></div>
+  <nav aria-label="Pie de página"><h2>Enlaces</h2><a href="#ambientes">Ambientes</a><a href="#casa">La casa</a><a href="#comodidades">Comodidades</a><a href="#reglas">Reglas</a><a href="#llegar">Cómo llegar</a></nav>
+</footer>
+<div class="flotante">
+  <p id="globo" role="status"></p>
+  <button type="button" id="whatsapp" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
+</div>
+<dialog class="detalle" id="cuarto-1" aria-labelledby="t-cuarto-1">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
+  <div class="visor"><img class="principal" src="img/2894-1400.webp" alt="Cama king con dos toallas dobladas y lámparas encendidas" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2894-1400.webp" aria-label="Ver foto: Cama king con dos toallas dobladas y lámparas encendidas" aria-current=true><img src="img/2894-640.webp" alt="Cama king con dos toallas dobladas y lámparas encendidas" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2878-1400.webp" aria-label="Ver foto: Armario, televisor y escritorio frente a la cama"><img src="img/2878-640.webp" alt="Armario, televisor y escritorio frente a la cama" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2877-1400.webp" aria-label="Ver foto: Baño privado con ducha, inodoro y lavamanos"><img src="img/2877-640.webp" alt="Baño privado con ducha, inodoro y lavamanos" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2892-1400.webp" aria-label="Ver foto: Vista de la habitación desde la entrada"><img src="img/2892-640.webp" alt="Vista de la habitación desde la entrada" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2881-1400.webp" aria-label="Ver foto: Estación de café con hervidor y tazas"><img src="img/2881-640.webp" alt="Estación de café con hervidor y tazas" width="480" height="640" loading=lazy></button></div></div>
+  <div class="ficha">
+    <h2 id="t-cuarto-1">Habitación 1</h2>
+    <p class="lema">Descanso en calma</p>
+    <p>Un espacio acogedor para recuperar energías después de descubrir Cusco. Organiza tu equipaje en el armario, usa el escritorio o relájate viendo televisión.</p>
+    <ul><li>Cama king</li><li>1 a 2 personas</li><li>Estación de café e infusiones</li><li>Escritorio</li><li>TV</li><li>Espacio para equipaje</li><li>Luz cálida, neutra o fría</li><li>Baño privado</li></ul>
+    <p class="precio" data-dato="precio-1"></p>
+    <a class="boton" href="#reservar" data-elegir="1">Consultar fechas</a>
+  </div>
+</dialog>
+<dialog class="detalle" id="cuarto-2" aria-labelledby="t-cuarto-2">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
+  <div class="visor"><img class="principal" src="img/2887-1400.webp" alt="Cama queen con lámparas encendidas" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2887-1400.webp" aria-label="Ver foto: Cama queen con lámparas encendidas" aria-current=true><img src="img/2887-640.webp" alt="Cama queen con lámparas encendidas" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2888-1400.webp" aria-label="Ver foto: Cama, arco con repisas y televisor"><img src="img/2888-640.webp" alt="Cama, arco con repisas y televisor" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2889-1400.webp" aria-label="Ver foto: Baño privado con ducha e inodoro"><img src="img/2889-640.webp" alt="Baño privado con ducha e inodoro" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2917-1400.webp" aria-label="Ver foto: Televisor y armario frente a la cama"><img src="img/2917-640.webp" alt="Televisor y armario frente a la cama" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2918-1400.webp" aria-label="Ver foto: Arco en la pared con repisas, flores y hervidor"><img src="img/2918-640.webp" alt="Arco en la pared con repisas, flores y hervidor" width="640" height="480" loading=lazy></button></div></div>
+  <div class="ficha">
+    <h2 id="t-cuarto-2">Habitación 2</h2>
+    <p class="lema">Tu pausa en Cusco</p>
+    <p>Calidez y comodidad para descansar en pareja o por tu cuenta, con muebles que ayudan a mantener tus cosas ordenadas.</p>
+    <ul><li>Cama queen</li><li>1 a 2 personas</li><li>Estación de café e infusiones</li><li>Escritorio</li><li>TV</li><li>Espacio para equipaje</li><li>Luz cálida, neutra o fría</li><li>Baño privado</li></ul>
+    <p class="precio" data-dato="precio-2"></p>
+    <a class="boton" href="#reservar" data-elegir="2">Consultar fechas</a>
+  </div>
+</dialog>
+<dialog class="detalle" id="cuarto-3" aria-labelledby="t-cuarto-3">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
+  <div class="visor"><img class="principal" src="img/2909-1400.webp" alt="Dos camas y una mesa redonda con silla" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2909-1400.webp" aria-label="Ver foto: Dos camas y una mesa redonda con silla" aria-current=true><img src="img/2909-640.webp" alt="Dos camas y una mesa redonda con silla" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2907-1400.webp" aria-label="Ver foto: Cama y armarios de la habitación"><img src="img/2907-640.webp" alt="Cama y armarios de la habitación" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2880-1400.webp" aria-label="Ver foto: Baño privado con ducha e inodoro"><img src="img/2880-640.webp" alt="Baño privado con ducha e inodoro" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2911-1400.webp" aria-label="Ver foto: Cama con cabecera gris y toalla doblada"><img src="img/2911-640.webp" alt="Cama con cabecera gris y toalla doblada" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2908-1400.webp" aria-label="Ver foto: Cama junto a una puerta en arco"><img src="img/2908-640.webp" alt="Cama junto a una puerta en arco" width="640" height="480" loading=lazy></button></div></div>
+  <div class="ficha">
+    <h2 id="t-cuarto-3">Habitación 3</h2>
+    <p class="lema">Viaja en compañía</p>
+    <p>Para familias o amigos que quieren compartir la habitación, con espacio para organizar las pertenencias de todos.</p>
+    <ul><li>2 camas de 2 plazas</li><li>1 a 4 personas</li><li>Estación de café e infusiones</li><li>Escritorio</li><li>TV</li><li>Espacio para equipaje</li><li>Luz cálida, neutra o fría</li><li>Baño privado</li></ul>
+    <p class="precio" data-dato="precio-3"></p>
+    <a class="boton" href="#reservar" data-elegir="3">Consultar fechas</a>
+  </div>
+</dialog>
+<dialog class="detalle" id="cuarto-4" aria-labelledby="t-cuarto-4">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
+  <div class="visor"><img class="principal" src="img/2901-1400.webp" alt="Cama azul con manta roja y repisa con girasoles" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2901-1400.webp" aria-label="Ver foto: Cama azul con manta roja y repisa con girasoles" aria-current=true><img src="img/2901-640.webp" alt="Cama azul con manta roja y repisa con girasoles" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2905-1400.webp" aria-label="Ver foto: Cama frente al televisor"><img src="img/2905-640.webp" alt="Cama frente al televisor" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2928-1400.webp" aria-label="Ver foto: Baño exclusivo con ducha, inodoro y lavamanos"><img src="img/2928-640.webp" alt="Baño exclusivo con ducha, inodoro y lavamanos" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2899-1400.webp" aria-label="Ver foto: Cama y sofá en la otra habitación"><img src="img/2899-640.webp" alt="Cama y sofá en la otra habitación" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2900-1400.webp" aria-label="Ver foto: Clóset abierto con cajones"><img src="img/2900-640.webp" alt="Clóset abierto con cajones" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2897-1400.webp" aria-label="Ver foto: Pasillo privado visto a través de un arco blanco"><img src="img/2897-640.webp" alt="Pasillo privado visto a través de un arco blanco" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2915-1400.webp" aria-label="Ver foto: Repisa en arco con detalles decorativos"><img src="img/2915-640.webp" alt="Repisa en arco con detalles decorativos" width="480" height="640" loading=lazy></button></div></div>
+  <div class="ficha">
+    <h2 id="t-cuarto-4">Monoambiente 4</h2>
+    <p class="lema">Monoambiente exclusivo con 2 habitaciones individuales</p>
+    <p>Un espacio íntimo y acogedor con dos habitaciones, cada una con una cama de plaza y media. El pasillo y sus detalles son de acceso privado para quienes se quedan aquí.</p>
+    <ul><li>2 camas de plaza y media</li><li>1 a 2 personas</li><li>Estación de café compartida entre ambas</li><li>Áreas comunes privadas</li><li>Un baño exclusivo para las dos</li></ul>
+    <p class="precio" data-dato="precio-4"></p>
+    <a class="boton" href="#reservar" data-elegir="4">Consultar fechas</a>
+  </div>
 </dialog>
 <script src="config.js"></script>
 <script src="app.js"></script>
