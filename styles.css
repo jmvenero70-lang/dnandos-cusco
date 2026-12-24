@@ -3,7 +3,9 @@
 html{color-scheme:only light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5.5rem}
 body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--texto);background:#fff}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;color:var(--madera);text-wrap:balance}
+p{text-wrap:pretty}.bloque p{text-wrap:balance}
+/* Cinzel solo aporta las cifras: las de Marcellus bajan de la línea */
+h1,h2,h3{font-family:Cinzel,Marcellus,Georgia,serif;font-weight:400;line-height:1.15;color:var(--madera);text-wrap:balance}
 h1{font-size:clamp(2.5rem,5.6vw,4.4rem)}
 h2{font-size:clamp(1.8rem,3vw,2.4rem)}
 h3{font-size:1.35rem}
@@ -37,12 +39,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;background:#fff;box-shadow:0 10px 35px rgb(44 24 14/.18)}
 label{display:block;padding:1.1rem 1.25rem;border-right:1px solid var(--linea);font-size:.95rem;min-width:0}
 input,select{display:block;width:100%;min-width:0;height:2.4rem;border:0;background:none;padding:0;font:500 1.15rem Figtree,system-ui,sans-serif;color:var(--madera)}
-input[type=date]{-webkit-appearance:none;appearance:none}
+input[type=date],select{-webkit-appearance:none;appearance:none;border-radius:0;background:right center/1.15rem no-repeat}
+select{padding-right:1.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23452718' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E")}
+input[type=date]{line-height:2.4rem;padding-right:1.5rem}
+input::-webkit-datetime-edit{padding:0;line-height:2.4rem}
+input::-webkit-datetime-edit-fields-wrapper{padding:0}
+input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 input::-webkit-date-and-time-value{text-align:left}
-.fecha{position:relative}
+.fecha{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23452718' stroke-width='1.6'%3E%3Cpath d='M3 5h14v12H3zM3 9h14M7 3v4M13 3v4'/%3E%3C/svg%3E") right 1.25rem bottom 1.75rem/1.15rem no-repeat}
 .fecha.vacia:not(:focus-within)::after{content:"Elegir fecha";position:absolute;left:1.25rem;bottom:1.1rem;height:2.4rem;line-height:2.4rem;font-size:1.15rem;font-weight:500;color:var(--madera);pointer-events:none}
-.fecha.vacia:not(:focus-within) input::-webkit-datetime-edit{color:transparent}
-.fecha.vacia:not(:focus-within) input::-webkit-date-and-time-value{color:transparent}
+.fecha.vacia:not(:focus-within) input{opacity:0}
+@media(pointer:coarse){.fecha.vacia:focus-within::after{content:"Elegir fecha";position:absolute;left:1.25rem;bottom:1.1rem;line-height:2.4rem;font-size:1.15rem;font-weight:500;color:var(--madera);pointer-events:none}.fecha.vacia input{opacity:0}}
 form button{background:var(--noche);color:#fff;border:0;padding:1rem 2.2rem;font-weight:500}
 form button:hover{background:var(--madera)}
 #estado:not(:empty){background:#fbf5ec;border-left:3px solid var(--arena);color:var(--madera);padding:.8rem 1.25rem}
@@ -122,7 +129,7 @@ dialog::backdrop{background:rgb(25 14 8/.8)}
  .tarjetas,.reglas{grid-template-columns:1fr}
  .servicios{gap:.75rem}.servicio{padding:1.4rem .8rem}.servicio h3{font-size:1.1rem}
  label{padding:.8rem .9rem}input,select{font-size:1rem}
- .fecha.vacia:not(:focus-within)::after{left:.9rem;bottom:.8rem;font-size:1rem}
+ .fecha{background-position:right .9rem bottom 1.4rem}.fecha.vacia::after{left:.9rem!important;bottom:.8rem!important;font-size:1rem!important}
  .reglas{gap:1.4rem}
  footer{grid-template-columns:1fr}
 }

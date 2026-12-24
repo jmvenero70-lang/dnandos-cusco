@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Marcellus&display=block">
-<link rel="stylesheet" href="styles.css?v=2fcc7481">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&text=0123456789&display=block">
+<link rel="stylesheet" href="styles.css?v=1f3a3c1e">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -41,7 +42,7 @@
       <label class="fecha vacia">Llegada<input type="date" name="llegada" required></label>
       <label class="fecha vacia">Salida<input type="date" name="salida" required></label>
       <label>Personas<input type="number" name="personas" min="1" max="10" value="2" required></label>
-      <label>Ambiente<select name="habitacion"><option value="">Aún no sé</option><option value="1">Habitación 1</option><option value="2">Habitación 2</option><option value="3">Habitación 3</option><option value="4">Monoambiente 4</option><option value="todo">Todo el departamento</option></select></label>
+      <label>Ambiente<select name="habitacion"><option value="">Aún no sé</option><option value="1">Habitación 1</option><option value="2">Habitación 2</option><option value="3">Habitación 3</option><option value="4">Monoambiente 4</option><option value="todo">Los 4 ambientes</option></select></label>
       <button type="submit">Consultar</button>
     </form>
     <p id="estado" role="status"></p>
@@ -55,7 +56,7 @@
         <button type="button" class="abrir" data-cuarto="1" aria-label="Ver fotos y detalles: Habitación 1"><img src="img/2894-640.webp" srcset="img/2894-640.webp 640w, img/2894-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Cama king con dos toallas dobladas y lámparas encendidas" loading=lazy></button>
         <div>
           <h3>Habitación 1</h3>
-          <p>Cama king · 1 a 2 personas</p>
+          <p>Cama king&nbsp;· 1 a 2 personas</p>
           <p class="precio" data-dato="precio-1"></p>
           <button type="button" class="enlace" data-cuarto="1">Ver fotos y detalles</button>
         </div>
@@ -64,7 +65,7 @@
         <button type="button" class="abrir" data-cuarto="2" aria-label="Ver fotos y detalles: Habitación 2"><img src="img/2887-640.webp" srcset="img/2887-640.webp 640w, img/2887-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Cama queen con lámparas encendidas" loading=lazy></button>
         <div>
           <h3>Habitación 2</h3>
-          <p>Cama queen · 1 a 2 personas</p>
+          <p>Cama queen&nbsp;· 1 a 2 personas</p>
           <p class="precio" data-dato="precio-2"></p>
           <button type="button" class="enlace" data-cuarto="2">Ver fotos y detalles</button>
         </div>
@@ -73,7 +74,7 @@
         <button type="button" class="abrir" data-cuarto="3" aria-label="Ver fotos y detalles: Habitación 3"><img src="img/2909-640.webp" srcset="img/2909-640.webp 640w, img/2909-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Dos camas y una mesa redonda con silla" loading=lazy></button>
         <div>
           <h3>Habitación 3</h3>
-          <p>2 camas de 2 plazas · 1 a 4 personas</p>
+          <p>2 camas de 2 plazas&nbsp;· 1 a 4 personas</p>
           <p class="precio" data-dato="precio-3"></p>
           <button type="button" class="enlace" data-cuarto="3">Ver fotos y detalles</button>
         </div>
@@ -82,7 +83,7 @@
         <button type="button" class="abrir" data-cuarto="4" aria-label="Ver fotos y detalles: Monoambiente 4"><img src="img/2901-640.webp" srcset="img/2901-640.webp 640w, img/2901-1400.webp 1400w" sizes="(min-width: 1100px) 23vw, (min-width: 640px) 46vw, 92vw" width="640" height="480" alt="Cama azul con manta roja y repisa con girasoles" loading=lazy></button>
         <div>
           <h3>Monoambiente 4</h3>
-          <p>2 habitaciones individuales · 1 a 2 personas</p>
+          <p>2 habitaciones individuales&nbsp;· 1 a 2 personas</p>
           <p class="precio" data-dato="precio-4"></p>
           <button type="button" class="enlace" data-cuarto="4">Ver fotos y detalles</button>
         </div>
