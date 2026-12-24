@@ -3,8 +3,12 @@
 // solos el botón flotante y el formulario de consultas.
 window.DNANDOS = {
   whatsapp: "",        // con código de país y solo números, ej. 51XXXXXXXXX
-  direccion: "Calle Meloq 445, interior B, Cusco",       // calle, número y barrio
+  direccion: "Calle Meloc 445, interior B, Cusco",       // calle, número y barrio
   mapa: "https://maps.app.goo.gl/ACDx9GBqxToQ4Y6TA",            // enlace de Google Maps
+  correo: "",          // correo de contacto
+  titular: "",         // nombre o razón social del negocio
+  ruc: "",             // RUC de 11 dígitos
+  libro: "",           // enlace al Libro de Reclamaciones virtual
   entrada: "Desde las 15:00",         // hora de check-in
   salida: "Hasta las 11:00",          // hora de check-out
   precios: {           // por noche, ej. "S/ 000"

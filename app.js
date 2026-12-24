@@ -14,6 +14,7 @@ todos("[data-dato]", (el) => {
   else if (clave === "whatsapp") el.textContent = "WhatsApp: +" + numero;
   else el.textContent = n ? valor + " por noche" : valor;
 });
+todos("[data-enlace]", (el) => { const u = c[el.dataset.enlace]; if (u) el.href = u; else el.hidden = true; });
 if (c.mapa) { $("#mapa").href = c.mapa; $("#mapa").hidden = false; }
 
 // Menú en pantallas pequeñas
@@ -109,6 +110,13 @@ f.addEventListener("submit", (e) => {
   const p = Number(f.personas.value);
   escribir(`Hola, quisiera consultar ${cuarto} en D'Nandos Cusco del ${bonita(f.llegada.value)} al ${bonita(f.salida.value)} para ${p} ${p === 1 ? "persona" : "personas"}.`);
 });
+
+// Información legal: abre en el apartado elegido
+todos("[data-legal]", (b) => b.addEventListener("click", () => {
+  const d = $("#legal"), parte = $("#legal-" + b.dataset.legal);
+  d.showModal();
+  d.scrollTop = b.dataset.legal === "aviso" ? 0 : parte.offsetTop - 16;
+}));
 
 // Fichas de los ambientes
 todos("[data-cuarto]", (b) => b.addEventListener("click", () => $("#cuarto-" + b.dataset.cuarto).showModal()));
