@@ -4,7 +4,7 @@
 window.DNANDOS = {
   whatsapp: "",        // con código de país y solo números, ej. 51XXXXXXXXX
   direccion: "Calle Meloq 445, interior B, Cusco",       // calle, número y barrio
-  mapa: "https://www.google.com/maps/search/?api=1&query=Ni%C3%B1os%20Hotel%20Meloc%2C%20Cusco%2C%20Per%C3%BA",            // enlace de Google Maps (hoy, el hotel de enfrente)
+  mapa: "https://maps.app.goo.gl/ACDx9GBqxToQ4Y6TA",            // enlace de Google Maps
   entrada: "Desde las 15:00",         // hora de check-in
   salida: "Hasta las 11:00",          // hora de check-out
   precios: {           // por noche, ej. "S/ 000"
