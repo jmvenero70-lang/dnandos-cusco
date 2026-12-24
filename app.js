@@ -18,9 +18,51 @@ if (c.mapa) { $("#mapa").href = c.mapa; $("#mapa").hidden = false; }
 
 // Menú en pantallas pequeñas
 const menu = $("#menu"), hamb = $(".hamburguesa");
-const abrirMenu = (si) => { menu.classList.toggle("abierto", si); hamb.setAttribute("aria-expanded", si); };
+const abrirMenu = (si) => {
+  menu.classList.toggle("abierto", si);
+  document.documentElement.classList.toggle("fija", si);
+  hamb.setAttribute("aria-expanded", si);
+  hamb.setAttribute("aria-label", si ? "Cerrar menú" : "Abrir menú");
+};
+abrirMenu(false);
 hamb.addEventListener("click", () => abrirMenu(!menu.classList.contains("abierto")));
-menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false); });
+$(".cabecera").addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("abierto")) { abrirMenu(false); hamb.focus(); }
+});
+matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) abrirMenu(false); });
+
+// Desplazamiento suave hacia cada sección; se detiene si el visitante toca o usa la rueda.
+let viaje;
+const parar = () => cancelAnimationFrame(viaje);
+["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, parar, { passive: true }));
+const irA = (destino) => {
+  parar();
+  const meta = () => {
+    const y = destino.id === "inicio" ? 0 : destino.getBoundingClientRect().top + scrollY - $(".cabecera").offsetHeight - (destino.id === "reservar" ? 24 : 0);
+    return Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, meta());
+  const desde = scrollY;
+  const dura = Math.min(1300, 600 + Math.abs(meta() - desde) * 0.15);
+  const t0 = performance.now();
+  const paso = (t) => {
+    const p = Math.max(0, Math.min(1, (t - t0) / dura));
+    const e = p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
+    scrollTo(0, desde + (meta() - desde) * e);
+    if (p < 1) viaje = requestAnimationFrame(paso);
+  };
+  viaje = requestAnimationFrame(paso);
+};
+todos('a[href^="#"]', (a) => a.addEventListener("click", (e) => {
+  const destino = $(a.getAttribute("href"));
+  e.preventDefault();
+  a.closest("dialog")?.close();
+  history.pushState(null, "", a.getAttribute("href"));
+  destino.tabIndex = -1;
+  destino.focus({ preventScroll: true });
+  irA(destino);
+}));
 
 // Botón flotante de WhatsApp
 let reloj;
@@ -44,6 +86,10 @@ f.llegada.addEventListener("change", () => {
   f.salida.min = sumar(f.llegada.value, 1);
   if (f.salida.value && f.salida.value < f.salida.min) f.salida.value = f.salida.min;
 });
+const vacias = () => todos(".fecha", (l) => l.classList.toggle("vacia", !l.querySelector("input").value));
+f.addEventListener("input", vacias);
+f.addEventListener("change", vacias);
+vacias();
 // Máximo de personas por ambiente; sin elegir o con todo el departamento, el total.
 const cupo = { 1: 2, 2: 2, 3: 4, 4: 2 };
 const ajustar = () => {
@@ -52,7 +98,6 @@ const ajustar = () => {
 };
 f.habitacion.addEventListener("change", ajustar);
 todos("[data-elegir]", (a) => a.addEventListener("click", () => {
-  a.closest("dialog")?.close();
   f.habitacion.value = a.dataset.elegir;
   ajustar();
 }));

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>D'Nandos Cusco | Ambientes privados en Cusco, Perú</title>
 <meta name="description" content="Ambientes de estreno en el centro histórico de Cusco, con wifi, agua caliente las 24 horas, cocina equipada y comedor compartido.">
 <meta property="og:title" content="D'Nandos Cusco">
@@ -11,17 +11,18 @@
 <meta property="og:url" content="https://jmvenero70-lang.github.io/dnandos-cusco/">
 <meta property="og:image" content="https://jmvenero70-lang.github.io/dnandos-cusco/img/compartir.jpg">
 <meta name="theme-color" content="#2c180e">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=block">
-<link rel="stylesheet" href="styles.css?v=d4f878ce">
+<link rel="stylesheet" href="styles.css?v=bf33aa90">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="cabecera">
   <a href="#inicio" class="marca"><img src="img/logo.png" width="720" height="556" alt="D'Nandos Cusco"></a>
-  <button type="button" class="hamburguesa" aria-expanded="false" aria-controls="menu">Menú</button>
+  <button type="button" class="hamburguesa" aria-expanded="false" aria-controls="menu"><span class="ver">Menú</span><span class="equis" aria-hidden="true"></span></button>
   <nav id="menu" aria-label="Principal"><a href="#ambientes">Ambientes</a><a href="#casa">La casa</a><a href="#comodidades">Comodidades</a><a href="#reglas">Reglas</a><a href="#llegar">Cómo llegar</a></nav>
   <a class="boton" href="#reservar">Reservar</a>
 </header>
@@ -37,8 +38,8 @@
 
   <section class="reservar" id="reservar" aria-label="Consultar fechas">
     <form id="formulario">
-      <label>Llegada<input type="date" name="llegada" required></label>
-      <label>Salida<input type="date" name="salida" required></label>
+      <label class="fecha vacia">Llegada<input type="date" name="llegada" required></label>
+      <label class="fecha vacia">Salida<input type="date" name="salida" required></label>
       <label>Personas<input type="number" name="personas" min="1" max="10" value="2" required></label>
       <label>Ambiente<select name="habitacion"><option value="">Aún no sé</option><option value="1">Habitación 1</option><option value="2">Habitación 2</option><option value="3">Habitación 3</option><option value="4">Monoambiente 4</option><option value="todo">Todo el departamento</option></select></label>
       <button type="submit">Consultar</button>
@@ -157,7 +158,7 @@
   <p id="globo" role="status"></p>
   <button type="button" id="whatsapp" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
 </div>
-<dialog class="detalle" id="cuarto-1" aria-labelledby="t-cuarto-1">
+<dialog autofocus class="detalle" id="cuarto-1" aria-labelledby="t-cuarto-1">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
   <div class="visor"><img class="principal" src="img/2894-1400.webp" alt="Cama king con dos toallas dobladas y lámparas encendidas" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2894-1400.webp" aria-label="Ver foto: Cama king con dos toallas dobladas y lámparas encendidas" aria-current=true><img src="img/2894-640.webp" alt="Cama king con dos toallas dobladas y lámparas encendidas" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2878-1400.webp" aria-label="Ver foto: Armario, televisor y escritorio frente a la cama"><img src="img/2878-640.webp" alt="Armario, televisor y escritorio frente a la cama" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2877-1400.webp" aria-label="Ver foto: Baño privado con ducha, inodoro y lavamanos"><img src="img/2877-640.webp" alt="Baño privado con ducha, inodoro y lavamanos" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2892-1400.webp" aria-label="Ver foto: Vista de la habitación desde la entrada"><img src="img/2892-640.webp" alt="Vista de la habitación desde la entrada" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2881-1400.webp" aria-label="Ver foto: Estación de café con hervidor y tazas"><img src="img/2881-640.webp" alt="Estación de café con hervidor y tazas" width="480" height="640" loading=lazy></button></div></div>
   <div class="ficha">
@@ -169,7 +170,7 @@
     <a class="boton" href="#reservar" data-elegir="1">Consultar fechas</a>
   </div>
 </dialog>
-<dialog class="detalle" id="cuarto-2" aria-labelledby="t-cuarto-2">
+<dialog autofocus class="detalle" id="cuarto-2" aria-labelledby="t-cuarto-2">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
   <div class="visor"><img class="principal" src="img/2887-1400.webp" alt="Cama queen con lámparas encendidas" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2887-1400.webp" aria-label="Ver foto: Cama queen con lámparas encendidas" aria-current=true><img src="img/2887-640.webp" alt="Cama queen con lámparas encendidas" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2888-1400.webp" aria-label="Ver foto: Cama, arco con repisas y televisor"><img src="img/2888-640.webp" alt="Cama, arco con repisas y televisor" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2889-1400.webp" aria-label="Ver foto: Baño privado con ducha e inodoro"><img src="img/2889-640.webp" alt="Baño privado con ducha e inodoro" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2917-1400.webp" aria-label="Ver foto: Televisor y armario frente a la cama"><img src="img/2917-640.webp" alt="Televisor y armario frente a la cama" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2918-1400.webp" aria-label="Ver foto: Arco en la pared con repisas, flores y hervidor"><img src="img/2918-640.webp" alt="Arco en la pared con repisas, flores y hervidor" width="640" height="480" loading=lazy></button></div></div>
   <div class="ficha">
@@ -181,7 +182,7 @@
     <a class="boton" href="#reservar" data-elegir="2">Consultar fechas</a>
   </div>
 </dialog>
-<dialog class="detalle" id="cuarto-3" aria-labelledby="t-cuarto-3">
+<dialog autofocus class="detalle" id="cuarto-3" aria-labelledby="t-cuarto-3">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
   <div class="visor"><img class="principal" src="img/2909-1400.webp" alt="Dos camas y una mesa redonda con silla" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2909-1400.webp" aria-label="Ver foto: Dos camas y una mesa redonda con silla" aria-current=true><img src="img/2909-640.webp" alt="Dos camas y una mesa redonda con silla" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2907-1400.webp" aria-label="Ver foto: Cama y armarios de la habitación"><img src="img/2907-640.webp" alt="Cama y armarios de la habitación" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2880-1400.webp" aria-label="Ver foto: Baño privado con ducha e inodoro"><img src="img/2880-640.webp" alt="Baño privado con ducha e inodoro" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2911-1400.webp" aria-label="Ver foto: Cama con cabecera gris y toalla doblada"><img src="img/2911-640.webp" alt="Cama con cabecera gris y toalla doblada" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2908-1400.webp" aria-label="Ver foto: Cama junto a una puerta en arco"><img src="img/2908-640.webp" alt="Cama junto a una puerta en arco" width="640" height="480" loading=lazy></button></div></div>
   <div class="ficha">
@@ -193,7 +194,7 @@
     <a class="boton" href="#reservar" data-elegir="3">Consultar fechas</a>
   </div>
 </dialog>
-<dialog class="detalle" id="cuarto-4" aria-labelledby="t-cuarto-4">
+<dialog autofocus class="detalle" id="cuarto-4" aria-labelledby="t-cuarto-4">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
   <div class="visor"><img class="principal" src="img/2901-1400.webp" alt="Cama azul con manta roja y repisa con girasoles" width="640" height="480" loading=lazy><div class="mini"><button type="button" data-foto="img/2901-1400.webp" aria-label="Ver foto: Cama azul con manta roja y repisa con girasoles" aria-current=true><img src="img/2901-640.webp" alt="Cama azul con manta roja y repisa con girasoles" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2905-1400.webp" aria-label="Ver foto: Cama frente al televisor"><img src="img/2905-640.webp" alt="Cama frente al televisor" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2928-1400.webp" aria-label="Ver foto: Baño exclusivo con ducha, inodoro y lavamanos"><img src="img/2928-640.webp" alt="Baño exclusivo con ducha, inodoro y lavamanos" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2899-1400.webp" aria-label="Ver foto: Cama y sofá en la otra habitación"><img src="img/2899-640.webp" alt="Cama y sofá en la otra habitación" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2900-1400.webp" aria-label="Ver foto: Clóset abierto con cajones"><img src="img/2900-640.webp" alt="Clóset abierto con cajones" width="640" height="480" loading=lazy></button><button type="button" data-foto="img/2897-1400.webp" aria-label="Ver foto: Pasillo privado visto a través de un arco blanco"><img src="img/2897-640.webp" alt="Pasillo privado visto a través de un arco blanco" width="480" height="640" loading=lazy></button><button type="button" data-foto="img/2915-1400.webp" aria-label="Ver foto: Repisa en arco con detalles decorativos"><img src="img/2915-640.webp" alt="Repisa en arco con detalles decorativos" width="480" height="640" loading=lazy></button></div></div>
   <div class="ficha">
@@ -206,6 +207,6 @@
   </div>
 </dialog>
 <script src="config.js?v=c6a3f0e4"></script>
-<script src="app.js?v=82572a6d"></script>
+<script src="app.js?v=c5f006fc"></script>
 </body>
 </html>
