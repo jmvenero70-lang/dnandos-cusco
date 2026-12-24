@@ -147,3 +147,4 @@ dialog::backdrop{background:rgb(25 14 8/.8)}
 .credito{font-size:.85rem;color:#bfaea3;margin-top:.25rem}
 @media(max-width:900px){.portada>img{object-position:9% 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:374px){.cabecera{gap:.6rem}.cabecera .boton{padding:.55rem .8rem}.hamburguesa{min-width:4.3rem;padding:0 .7rem}}
