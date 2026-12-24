@@ -49,10 +49,10 @@ f.llegada.addEventListener("change", () => {
   f.salida.min = sumar(f.llegada.value, 1);
   if (f.salida.value && f.salida.value < f.salida.min) f.salida.value = f.salida.min;
 });
-// Máximo de personas por habitación; sin elegir o en conjunto, el total de la casa.
-const cupo = { 1: 2, 2: 2, 3: 3, 4: 2 };
+// Máximo de personas por habitación; sin elegir o con todo el departamento, el total de la casa.
+const cupo = { 1: 2, 2: 2, 3: 4, 4: 2 };
 const ajustar = () => {
-  f.personas.max = cupo[f.habitacion.value] || 9;
+  f.personas.max = cupo[f.habitacion.value] || 10;
   if (Number(f.personas.value) > Number(f.personas.max)) f.personas.value = f.personas.max;
 };
 f.habitacion.addEventListener("change", ajustar);
@@ -61,7 +61,7 @@ document.querySelectorAll("[data-elegir]").forEach((a) =>
 f.addEventListener("submit", (e) => {
   e.preventDefault();
   const h = f.habitacion.value;
-  const cuarto = h === "varias" ? "varias habitaciones en conjunto" : h ? `la habitación ${h}` : "una habitación";
+  const cuarto = h === "todo" ? "todo el departamento" : h === "4" ? "el monoambiente 4" : h ? `la habitación ${h}` : "una habitación";
   const p = Number(f.personas.value);
   const texto = `Hola, quisiera consultar ${cuarto} en D'Nandos Cusco del ${bonita(f.llegada.value)} al ${bonita(f.salida.value)} para ${p} ${p === 1 ? "persona" : "personas"}.`;
   if (!numero) {

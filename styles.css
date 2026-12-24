@@ -41,7 +41,7 @@ form .boton:hover{background:#e6ddd6;border-color:#e6ddd6;color:var(--madera)}
 .foto{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:.6rem}
 .foto img{width:100%;height:100%;object-fit:cover}
 .grande{aspect-ratio:3/2}
-.tira{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.6rem}.tira .foto{aspect-ratio:1}
+.tira{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.6rem}.tira .foto{aspect-ratio:1}.tira.seis{grid-template-columns:repeat(6,1fr)}
 .lema{font-size:1.15rem;font-weight:500;margin:.5rem 0 .8rem}
 .datos ul{list-style:none;padding:0;margin:1.3rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem}
 .datos li{border-top:1px solid var(--linea);padding-top:.35rem}
@@ -51,14 +51,13 @@ form .boton:hover{background:#e6ddd6;border-color:#e6ddd6;color:var(--madera)}
 .intro{max-width:44rem;margin-bottom:2.5rem}.intro p{margin-top:1rem;font-size:1.15rem;color:var(--suave)}
 .espacios{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem 1.25rem}
 .espacios .foto{aspect-ratio:4/3}
-.ancho{grid-column:span 2}.ancho .foto{aspect-ratio:3/2}
-.alto{grid-row:span 2}.alto .foto{aspect-ratio:3/5;border-radius:50vw 50vw .6rem .6rem}
+.ancho{grid-column:span 2;grid-row:span 2}.ancho .foto{aspect-ratio:4/3}
 figcaption{margin-top:.5rem;color:var(--suave)}
 .todos{margin-top:1rem;font-size:1.15rem;color:var(--suave);max-width:44rem}
 .reglas{padding:clamp(3.5rem,8vw,7rem) var(--lado) 0}
 .columnas{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(1.5rem,5vw,5rem);margin-top:2rem}
-.columnas h3{font-size:1.3rem;margin-bottom:.8rem}
-.columnas ul{list-style:none;padding:0}.columnas li{border-top:1px solid var(--linea);padding:.6rem 0}
+.columnas h3{font-size:1.25rem;margin-bottom:.4rem}
+.columnas>div{border-top:1px solid var(--linea);padding-top:1rem}
 .cochera{margin-bottom:1.5rem;color:var(--suave)}
 dl{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:1.5rem;margin:2rem 0}
 dt{color:var(--suave)}dd{margin:.2rem 0 0;font-size:1.2rem;font-weight:500}
@@ -78,8 +77,9 @@ dialog img{max-width:94vw;max-height:80vh;margin:auto;border-radius:.6rem}
  dl{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
+ .tira.seis{grid-template-columns:repeat(3,1fr)}
  .columnas{grid-template-columns:1fr}
  nav a:not(.boton){display:none}.marca img{width:5rem}
- .espacios{grid-template-columns:1fr}.alto .foto{aspect-ratio:4/5}
+ .espacios{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton{transition:none}}
