@@ -92,9 +92,9 @@ f.addEventListener("input", vacias);
 f.addEventListener("change", vacias);
 vacias();
 // Máximo de personas por ambiente; sin elegir o con todo el departamento, el total.
-const cupo = { 1: 2, 2: 2, 3: 4, 4: 2 };
+const cupo = { 1: 2, 2: 2, 3: 6, 4: 2 };
 const ajustar = () => {
-  f.personas.max = cupo[f.habitacion.value] || 10;
+  f.personas.max = cupo[f.habitacion.value] || 12;
   if (Number(f.personas.value) > Number(f.personas.max)) f.personas.value = f.personas.max;
 };
 f.habitacion.addEventListener("change", ajustar);
@@ -118,15 +118,120 @@ todos("[data-legal]", (b) => b.addEventListener("click", () => {
   d.scrollTop = b.dataset.legal === "aviso" ? 0 : parte.offsetTop - 16;
 }));
 
+// Galerías: cada tarjeta toma sus fotos de la ficha del cuarto, en el mismo orden
+const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const mover = (tira, n, suave) => tira.scrollTo({ left: n * tira.clientWidth, behavior: suave && !quieto.matches ? "smooth" : "instant" });
+const actual = (tira) => Math.round(tira.scrollLeft / (tira.clientWidth || 1));
+const flecha = (clase, nombre, trazo) => `<button type="button" class="flecha ${clase}" aria-label="${nombre}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${trazo}"/></svg></button>`;
+const animar = (carrete, alCambiar) => {
+  const tira = carrete.querySelector(".tira");
+  carrete.insertAdjacentHTML("beforeend", flecha("antes", "Foto anterior", "m12 4-6 6 6 6") + flecha("despues", "Foto siguiente", "m8 4 6 6-6 6") + '<span class="cuenta" aria-hidden="true"></span>');
+  const antes = carrete.querySelector(".antes"), despues = carrete.querySelector(".despues");
+  const pintar = () => {
+    const n = actual(tira), total = tira.children.length;
+    antes.disabled = n <= 0;
+    despues.disabled = n >= total - 1;
+    carrete.querySelector(".cuenta").textContent = `${n + 1} / ${total}`;
+    alCambiar?.(n, total);
+  };
+  antes.addEventListener("click", () => mover(tira, actual(tira) - 1, true));
+  despues.addEventListener("click", () => mover(tira, actual(tira) + 1, true));
+  tira.addEventListener("scroll", pintar, { passive: true });
+  pintar();
+  return pintar;
+};
+
+// Visor a pantalla completa
+const visor = $("#foto"), tiraVisor = visor.querySelector(".tira");
+let fotos = [], nombre = "";
+const pintarVisor = animar(visor.querySelector(".carrete"), (n, total) => {
+  if (fotos[n]) $("#foto-texto").textContent = `${nombre}: ${fotos[n].alt} (${n + 1} de ${total})`;
+});
+const ampliar = (lista, n, titulo) => {
+  fotos = lista;
+  nombre = titulo;
+  tiraVisor.replaceChildren(...lista.map((f, i) => {
+    const caja = document.createElement("div"), img = new Image();
+    img.loading = Math.abs(i - n) < 2 ? "eager" : "lazy";
+    img.alt = f.alt;
+    img.src = f.src;
+    caja.append(img);
+    return caja;
+  }));
+  visor.showModal();
+  mover(tiraVisor, n);
+  pintarVisor();
+};
+const listar = (zona) => [...zona.querySelectorAll("[data-foto]")].map((b) => ({ src: b.dataset.foto, alt: b.querySelector("img").alt }));
+visor.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target.matches(".tira > div")) visor.close(); });
+visor.addEventListener("keydown", (e) => {
+  const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!paso) return;
+  e.preventDefault();
+  mover(tiraVisor, Math.max(0, Math.min(fotos.length - 1, actual(tiraVisor) + paso)), true);
+});
+addEventListener("resize", () => { if (visor.open) mover(tiraVisor, actual(tiraVisor)); });
+
+todos("main .carrete", (carrete) => {
+  const tira = carrete.querySelector(".tira");
+  if (carrete.dataset.fotos) {
+    const portada = tira.querySelector("img");
+    [...document.querySelectorAll(`#cuarto-${carrete.dataset.fotos} [data-foto]`)].slice(1).forEach((b) => {
+      const copia = b.cloneNode(true), img = copia.querySelector("img");
+      copia.removeAttribute("aria-current");
+      copia.setAttribute("aria-label", "Ampliar foto: " + img.alt);
+      const ancho = img.getAttribute("width") < img.getAttribute("height") ? [480, 1050] : [640, 1400];
+      img.sizes = portada.sizes;
+      img.srcset = `${img.getAttribute("src")} ${ancho[0]}w, ${b.dataset.foto} ${ancho[1]}w`;
+      tira.append(copia);
+    });
+  }
+  animar(carrete);
+  tira.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-foto]");
+    if (b) ampliar(listar(tira), [...tira.children].indexOf(b), carrete.dataset.nombre);
+  });
+});
+
 // Fichas de los ambientes
 todos("[data-cuarto]", (b) => b.addEventListener("click", () => $("#cuarto-" + b.dataset.cuarto).showModal()));
 todos(".detalle", (d) => d.addEventListener("click", (e) => {
+  const otro = e.target.closest("[data-ir]");
+  if (otro) {
+    d.close();
+    const nuevo = $("#cuarto-" + otro.dataset.ir);
+    nuevo.showModal();
+    nuevo.scrollTop = 0;
+    return;
+  }
   if (e.target === d || e.target.closest("[data-cerrar]")) return d.close();
+  if (e.target.closest(".ampliar")) {
+    const n = [...d.querySelectorAll("[data-foto]")].findIndex((b) => b.hasAttribute("aria-current"));
+    return ampliar(listar(d), n, d.querySelector("h2").textContent);
+  }
   const foto = e.target.closest("[data-foto]");
   if (!foto) return;
   const grande = d.querySelector(".principal");
+  grande.classList.remove("cambia");
+  void grande.offsetWidth;
+  grande.classList.add("cambia");
   grande.src = foto.dataset.foto;
   grande.alt = foto.querySelector("img").alt;
   d.querySelector("[aria-current]").removeAttribute("aria-current");
   foto.setAttribute("aria-current", "true");
 }));
+
+// La cabecera se achica al bajar y el menú marca la sección en pantalla
+const enlaces = [...document.querySelectorAll("#menu a")];
+const ubicar = () => {
+  document.documentElement.classList.toggle("baja", scrollY > 80);
+  const linea = innerHeight * 0.35;
+  const alFinal = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  let vista = null;
+  enlaces.forEach((a) => { if ($(a.getAttribute("href")).getBoundingClientRect().top <= linea) vista = a; });
+  if (alFinal) vista = enlaces.at(-1);
+  enlaces.forEach((a) => { if (a === vista) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+};
+addEventListener("scroll", ubicar, { passive: true });
+addEventListener("resize", ubicar);
+ubicar();
