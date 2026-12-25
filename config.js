@@ -2,10 +2,10 @@
 // Lo que quede vacío ("") no se muestra. Al escribir el número de whatsapp se conectan
 // solos el botón flotante y el formulario de consultas.
 window.DNANDOS = {
-  whatsapp: "",        // con código de país y solo números, ej. 51XXXXXXXXX
+  whatsapp: "51959342516",        // con código de país y solo números, ej. 51XXXXXXXXX
   direccion: "Calle Meloc 445, interior B, Cusco",       // calle, número y barrio
   mapa: "https://maps.app.goo.gl/ACDx9GBqxToQ4Y6TA",            // enlace de Google Maps
-  correo: "",          // correo de contacto
+  correo: "dnandoscusco@gmail.com",          // correo de contacto
   titular: "",         // nombre o razón social del negocio
   ruc: "",             // RUC de 11 dígitos
   libro: "",           // enlace al Libro de Reclamaciones virtual

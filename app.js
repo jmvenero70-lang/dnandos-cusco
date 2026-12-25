@@ -221,6 +221,14 @@ todos(".detalle", (d) => d.addEventListener("click", (e) => {
   foto.setAttribute("aria-current", "true");
 }));
 
+// El correo abre un mensaje nuevo
+if (window.DNANDOS.correo) todos('[data-dato="correo"]', (el) => {
+  const enlace = document.createElement("a");
+  enlace.href = "mailto:" + window.DNANDOS.correo;
+  enlace.textContent = window.DNANDOS.correo;
+  el.replaceChildren(enlace);
+});
+
 // La cabecera se achica al bajar y el menú marca la sección en pantalla
 const enlaces = [...document.querySelectorAll("#menu a")];
 const ubicar = () => {

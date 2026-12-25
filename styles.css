@@ -264,3 +264,4 @@ dialog,.legal[open]{background:var(--crema)!important}#foto{background:#1f0d03!i
  .marca img{width:5rem}
 }
 @media(max-width:640px){.tarjeta h3{font-size:1.35rem}}
+[data-dato="correo"] a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;overflow-wrap:anywhere}
