@@ -1,12 +1,16 @@
+@font-face{font-family:'Gilda Display';font-weight:400;font-display:swap;src:url(letras/gilda-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gilda Display';font-weight:400;font-display:swap;src:url(letras/gilda.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jost';font-weight:400 500;font-display:swap;src:url(letras/jost-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Jost';font-weight:400 500;font-display:swap;src:url(letras/jost.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--noche:#3b1b07;--madera:#4e2508;--texto:#5b483b;--arena:#d8a93f;--oro:#a87912;--crema:#faf3e8;--trigo:#f2e6d3;--linea:#e2d3bd;--borde:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--lado:max(clamp(1.25rem,5vw,4rem),var(--borde) + 1rem)}
 *{box-sizing:border-box;margin:0}
 html{color-scheme:only light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5.5rem}
-body{font:400 1.0625rem/1.6 'Hanken Grotesk',system-ui,sans-serif;color:var(--texto);background:var(--crema)}
+body{font:400 1.125rem/1.6 Jost,system-ui,sans-serif;color:var(--texto);background:var(--crema)}
 img{display:block;max-width:100%;height:auto}
 p{text-wrap:pretty}.bloque p{text-wrap:balance}
-h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.15;color:var(--madera);text-wrap:balance}
-h1{font-size:clamp(2.4rem,5vw,4rem)}
-h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+h1,h2,h3{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-synthesis:none;line-height:1.18;color:var(--madera);text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.6vw,4.5rem)}
+h2{font-size:clamp(1.95rem,3.3vw,2.7rem)}
 h3{font-size:1.35rem}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -37,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reservar{position:relative;z-index:3;margin:-3.4rem auto 0;width:min(66rem,100% - 2*var(--lado))}
 form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;background:#fff;box-shadow:0 10px 35px rgb(78 37 8/.16)}
 label{display:block;padding:1.1rem 1.25rem;border-right:1px solid var(--linea);font-size:.95rem;min-width:0}
-input,select{display:block;width:100%;min-width:0;height:2.4rem;border:0;background:none;padding:0;font:500 1.1rem 'Hanken Grotesk',system-ui,sans-serif;color:var(--madera)}
+input,select{display:block;width:100%;min-width:0;height:2.4rem;border:0;background:none;padding:0;font:500 1.15rem Jost,system-ui,sans-serif;color:var(--madera)}
 input[type=date],select{-webkit-appearance:none;appearance:none;border-radius:0;background:right center/1.15rem no-repeat}
 select{padding-right:1.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234e2508' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E")}
 input[type=date]{line-height:2.4rem;padding-right:1.5rem}
@@ -63,7 +67,7 @@ form button:hover{background:var(--madera)}
 .franja p{margin:.7rem auto 1.3rem;max-width:32rem;font-size:1.15rem}
 .reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem 1.75rem;margin-top:1.75rem;text-align:left}
 .reglas>div{border-top:1px solid var(--arena);padding-top:.75rem}
-.reglas h3{font-size:1.1rem;margin-bottom:.25rem}
+.reglas h3{font-size:1.25rem;margin-bottom:.25rem}
 .llegar{background:var(--trigo);padding:clamp(2.5rem,4vw,3.5rem) var(--lado);text-align:center}
 .llegar>div{max-width:40rem;margin:auto}
 .llegar p{margin-top:.6rem;text-wrap:balance}
@@ -159,7 +163,7 @@ dialog::backdrop{background:rgb(25 14 8/.8)}
 .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 2.5rem;margin-top:2.25rem;text-align:left}
 .servicio{display:grid;grid-template-columns:2.7rem 1fr;column-gap:1.1rem;align-content:start}
 .servicio svg{width:2.7rem;height:2.7rem;grid-row:1/3;align-self:start;fill:none;stroke:var(--oro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.servicio h3{font-size:1.15rem}
+.servicio h3{font-size:1.3rem}
 .bloque .servicio p,.bloque .reglas p{text-wrap:pretty}
 /* Reglas */
 @media(min-width:901px){
@@ -191,15 +195,15 @@ dialog::backdrop{background:rgb(25 14 8/.8)}
  .bloque{padding-top:2.1rem;padding-bottom:2.1rem}
  .entrada{font-size:1.05rem;line-height:1.45}
  .tarjetas{grid-template-columns:1fr;gap:1.6rem;margin-top:1.3rem}
- .tarjeta .carrete{margin:0 calc(-1*var(--lado))}
+ 
  .tarjeta>div:last-child{padding-top:.7rem}.tarjeta h3{font-size:1.4rem}
  .servicios{grid-template-columns:1fr;gap:.95rem;margin-top:1.3rem}
  .servicio{grid-template-columns:2.2rem 1fr;column-gap:1rem}
  .servicio svg{width:2.2rem;height:2.2rem;align-self:center}
- .servicio h3{font-size:1.15rem}.servicio p{font-size:1rem;line-height:1.35}
+ .servicio h3{font-size:1.3rem}.servicio p{font-size:1rem;line-height:1.35}
  .reglas{gap:.9rem 1.1rem;margin-top:1.2rem}
  .reglas>div{padding-top:.55rem}
- .reglas h3{font-size:1.08rem;margin-bottom:.2rem}
+ .reglas h3{font-size:1.15rem;margin-bottom:.2rem}
  .reglas p{font-size:.95rem;line-height:1.4}
  #foto .tira>div{padding-left:0;padding-right:0}
  #whatsapp{width:3.25rem;height:3.25rem}#whatsapp svg{width:1.8rem}
@@ -228,7 +232,7 @@ form button{background:var(--madera)}form button:hover{background:#6d3a14}
 #estado:not(:empty){background:var(--trigo);border-color:var(--oro)}
 dialog,.legal[open]{background:var(--crema)!important}#foto{background:#1f0d03!important}
 .partida{color:#f0e2cf}
-.tarjeta h3{font-size:1.45rem}
+.tarjeta h3{font-size:1.65rem}
 /* Cabecera que se achica y barra de avance */
 @media(min-width:901px){.baja .cabecera{padding-top:.35rem;padding-bottom:.35rem;box-shadow:0 4px 18px rgb(78 37 8/.1)}.baja .marca img{width:4.2rem}}
 .avance{position:fixed;left:0;right:0;top:0;height:3px;z-index:8;background:var(--oro);transform:scaleX(0);transform-origin:left}
@@ -244,8 +248,14 @@ dialog,.legal[open]{background:var(--crema)!important}#foto{background:#1f0d03!i
 @media(prefers-reduced-motion:no-preference){
  .portada>img{animation:acercar 9s ease-out both}
  /* Parallax: la foto baja más lento que la página (sin soporte, lo hace app.js) */
- @supports(animation-timeline:scroll()){.portada>img{animation:acercar 9s ease-out both,parallax linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 48rem}}
- @keyframes parallax{from{translate:0 0}to{translate:0 18rem}}
+ @supports(animation-timeline:scroll()){
+  .portada>img{animation:acercar 9s ease-out both,parallax linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 48rem}
+  .portada>div{animation:alejar linear both;animation-timeline:scroll(root);animation-range:0px 26rem}
+  .franja>img{inset:-20% 0;height:140%;animation:fondo linear both;animation-timeline:view()}
+ }
+ @keyframes parallax{to{translate:0 25rem;scale:1.12}}
+ @keyframes alejar{to{translate:0 7rem;opacity:0}}
+ @keyframes fondo{from{translate:0 -13%}to{translate:0 13%}}
  .portada>div>*{animation:entrar .8s ease-out both}.portada h1{animation-delay:.12s}.portada .boton{animation-delay:.24s}
  @keyframes acercar{from{transform:scale(1.07)}}
  @keyframes entrar{from{opacity:0;transform:translateY(1.2rem)}}
@@ -255,13 +265,64 @@ dialog,.legal[open]{background:var(--crema)!important}#foto{background:#1f0d03!i
  .cabecera nav.abierto a{animation:entrar .35s ease-out both}
  .cabecera nav.abierto a:nth-child(2){animation-delay:.05s}.cabecera nav.abierto a:nth-child(3){animation-delay:.1s}.cabecera nav.abierto a:nth-child(4){animation-delay:.15s}.cabecera nav.abierto a:nth-child(5){animation-delay:.2s}
  .principal.cambia{animation:aparecer .3s}@keyframes aparecer{from{opacity:.2}}
- @media(hover:hover){main .tira img{transition:transform .6s}main .carrete:hover .tira img{transform:scale(1.03)}}
+ @media(hover:hover){main .tira img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}main .carrete:hover .tira img,.tarjeta:hover .tira img{transform:scale(1.06)}}
 }
 @media(max-width:900px){
  .cabecera nav{background:var(--crema);border-top-color:var(--linea)}
- .cabecera nav a{font-size:1.4rem;font-weight:500;letter-spacing:-.015em;border-bottom-color:var(--linea)}
+ .cabecera nav a{font-family:'Gilda Display',Georgia,serif;font-size:1.55rem;border-bottom-color:var(--linea)}
  .cabecera nav a::after{display:none}.cabecera nav a[aria-current]{color:var(--oro)}
  .marca img{width:5rem}
 }
-@media(max-width:640px){.tarjeta h3{font-size:1.35rem}}
 [data-dato="correo"] a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;overflow-wrap:anywhere}
+
+/* Formas acogedoras: esquinas suaves, tarjetas claras y sombras cálidas */
+:root{--claro:#fffaf2;--r:1.1rem;--sombra:0 .5rem 1.75rem rgb(78 37 8/.09);--sombra-alta:0 1.1rem 2.6rem rgb(78 37 8/.18)}
+.boton,.hamburguesa,.cerrar{border-radius:.7rem}
+form{border-radius:var(--r);overflow:hidden;background:var(--claro)}
+form :focus-visible{outline-offset:-3px}
+#globo{border-radius:.9rem}
+#estado:not(:empty){border-left:0;border-radius:.8rem;margin-top:.8rem}
+.tarjetas{gap:2rem}
+.tarjeta{background:var(--claro);border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra)}
+.tarjeta>div:last-child{padding:1.15rem 1.4rem 1.35rem}
+.flecha{border-radius:50%}
+.cuenta{border-radius:2rem;padding:.1rem .75rem}
+.partida{margin:0 auto;width:min(86rem - 2*var(--lado),100% - 2*var(--lado));border-radius:1.4rem;overflow:hidden}
+#comodidades{margin-top:clamp(2.75rem,4.5vw,4rem)}
+.servicios{gap:1rem 1.25rem}
+.servicio{padding:1.15rem 1.25rem;border-radius:var(--r)}
+.llegar dl{border:0;background:var(--claro);border-radius:var(--r);padding:1.2rem 1rem;box-shadow:var(--sombra)}
+.reglas>div{border:0;padding:0 0 0 1.1rem;position:relative}
+.reglas>div::before{content:"";position:absolute;left:0;top:.3rem;bottom:.3rem;width:3px;border-radius:3px;background:var(--arena)}
+.mini button{border-radius:.6rem}.mini img{border-radius:.4rem}
+/* Al pasar el mouse */
+.boton,form button,.enlace,.flecha,.tarjeta,.servicio,.servicio svg,.mini button,.cerrar,label,.hamburguesa,.reglas>div::before,footer a,.legales>*{transition:background .25s,color .25s,border-color .25s,box-shadow .25s,translate .25s,scale .25s,opacity .25s,background-size .3s}
+.enlace{border:0;padding:.35rem 0;background:linear-gradient(var(--oro),var(--oro)) 0 100%/100% 1px no-repeat}
+@media(hover:hover){
+ .boton:hover,form button:hover{box-shadow:0 .5rem 1.2rem rgb(78 37 8/.24)}
+ .boton:hover{translate:0 -2px}
+ .tarjeta:hover{translate:0 -6px;box-shadow:var(--sombra-alta)}
+ .tarjeta:hover h3{color:var(--oro)}.tarjeta h3{transition:color .25s}
+ .enlace:hover{background-size:100% 2px}
+ .flecha:hover{background:var(--madera);color:#fff;scale:1.08}
+ .servicio:hover{background:var(--claro);translate:0 -4px;box-shadow:var(--sombra)}
+ .servicio:hover svg{scale:1.1;rotate:-4deg}
+ .reglas>div:hover::before{background:var(--madera);scale:1.8 1}
+ label:hover{background-color:#fbf0df}
+ .mini button:hover{scale:1.06;border-color:var(--arena)}
+ .cerrar:hover{background:var(--madera);color:#fff}
+ .hamburguesa:hover{background:var(--trigo)}
+ [data-dato="correo"] a:hover,.credito a:hover{color:var(--arena)}
+}
+@media(min-width:901px){dialog.detalle{border-radius:1.4rem}}
+@media(max-width:900px){.partida{border-radius:var(--r)}}
+@media(max-width:640px){
+ .tarjetas{gap:1.25rem}
+ .tarjeta>div:last-child{padding:.9rem 1.1rem 1.1rem}.tarjeta h3{font-size:1.5rem}.tarjeta p{font-size:1.05rem}
+ #comodidades{margin-top:2.1rem}
+ .servicios{gap:.95rem}.servicio{padding:0}
+ .reglas>div{padding:0 0 0 .8rem}
+ .partida>div:last-child{padding:1.6rem 1.4rem}
+}
+/* clip y no hidden: así el movimiento sigue a la página */
+@supports(overflow:clip){.franja,.partida{overflow:clip}}

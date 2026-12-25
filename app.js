@@ -247,7 +247,7 @@ ubicar();
 // Parallax de la portada en navegadores que no lo hacen solo con estilos
 if (!CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const foto = $(".portada > img");
-  const bajar = () => { if (scrollY < 1200) foto.style.translate = `0 ${scrollY * 0.375}px`; };
+  const bajar = () => { if (scrollY < 1200) foto.style.translate = `0 ${scrollY * 0.52}px`; };
   addEventListener("scroll", () => requestAnimationFrame(bajar), { passive: true });
   bajar();
 }
