@@ -243,6 +243,9 @@ dialog,.legal[open]{background:var(--crema)!important}#foto{background:#1f0d03!i
 /* Entradas suaves */
 @media(prefers-reduced-motion:no-preference){
  .portada>img{animation:acercar 9s ease-out both}
+ /* Parallax: la foto baja más lento que la página (sin soporte, lo hace app.js) */
+ @supports(animation-timeline:scroll()){.portada>img{animation:acercar 9s ease-out both,parallax linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 48rem}}
+ @keyframes parallax{from{translate:0 0}to{translate:0 18rem}}
  .portada>div>*{animation:entrar .8s ease-out both}.portada h1{animation-delay:.12s}.portada .boton{animation-delay:.24s}
  @keyframes acercar{from{transform:scale(1.07)}}
  @keyframes entrar{from{opacity:0;transform:translateY(1.2rem)}}
